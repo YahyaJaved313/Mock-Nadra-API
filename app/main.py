@@ -10,7 +10,7 @@ from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.api import auth, citizens, records, admin
+from app.api import api_router
 from app.config import settings
 from app.core.limiter import limiter
 from app.core.redis import close_redis, init_redis
@@ -109,10 +109,7 @@ async def internal_error_handler(request: Request, exc):
 
 
 # ── Routes ──────────────────────────────────────────────────────
-app.include_router(auth.router)
-app.include_router(citizens.router)
-app.include_router(records.router)
-app.include_router(admin.router)
+app.include_router(api_router)
 
 
 @app.get("/", tags=["Health"])
