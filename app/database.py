@@ -10,6 +10,11 @@ engine = create_async_engine(
     echo=False,
     pool_size=20,
     max_overflow=10,
+    # Add this connect_args block below to stop the cache collisions
+    connect_args={
+        "statement_cache_size": 0,
+        "prepared_statement_cache_size": 0,
+    }
 )
 
 async_session = async_sessionmaker(
